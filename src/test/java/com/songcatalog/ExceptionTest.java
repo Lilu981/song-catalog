@@ -10,7 +10,7 @@ import com.songcatalog.domain.Song;
 import com.songcatalog.exception.SongNotFoundException;
 import com.songcatalog.repository.SongRepository;
 
-class ExceptionTest {
+class ExceptionTest {//verifica song not found e remove
 
     @Test
     void getOrThrowThrowsSongNotFoundException() {

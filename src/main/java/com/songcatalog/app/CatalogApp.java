@@ -12,7 +12,7 @@ import com.songcatalog.repository.SongRepository;
 
 public class CatalogApp {
 
-    private static final String FILE_PATH = "catalog.txt";
+    private static final String FILE_PATH = "catalog.txt";//no hardcoded secrets (no password no chiavi API)
 
     private final SongRepository repo = new SongRepository();
     private final DefaultSongFactory factory = new DefaultSongFactory();
@@ -73,7 +73,7 @@ public class CatalogApp {
             System.out.print("Artista: ");
             String artist = scanner.nextLine();
             System.out.print("Genere (METAL/ROCK/JAZZ/CLASSICAL/BLUES/ELECTRONIC/POP): ");
-            Genre genre = Genre.valueOf(scanner.nextLine().trim().toUpperCase());
+            Genre genre = Genre.valueOf(scanner.nextLine().trim().toUpperCase());//rimuove spazi - normalizza il genere - input sanitization
             System.out.print("Anno: ");
             int year = Integer.parseInt(scanner.nextLine().trim());
             System.out.print("Durata in secondi: ");
@@ -153,7 +153,7 @@ public class CatalogApp {
             io.load(repo, FILE_PATH);
             logger.info("Catalogo caricato.");
             System.out.println("Caricato da " + FILE_PATH);
-        } catch (CatalogException e) {
+        } catch (CatalogException e) {// controlled exceptioption propagationmostra solo messagio sicuro
             System.out.println("Errore caricamento: " + e.getMessage());
         }
     }

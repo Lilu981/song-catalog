@@ -21,11 +21,14 @@ public class DefaultSongFactory implements SongFactory {
                 .duration(duration)
                 .build();
     }
+//Factory pattern creazionale - centralizza la validazione - input sanitization
 
     private void validate(String title, String artist) {
-        if (title == null || title.isBlank())
+        if (title == null || title.isBlank()) {
             throw new InvalidSongException("Titolo non valido");
-        if (artist == null || artist.isBlank())
+        }
+        if (artist == null || artist.isBlank()) {
             throw new InvalidSongException("Artista non valido");
+        }
     }
 }

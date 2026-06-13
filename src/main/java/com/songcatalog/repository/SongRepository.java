@@ -12,9 +12,10 @@ import com.songcatalog.domain.Song;
 import com.songcatalog.exception.SongNotFoundException;
 
 public class SongRepository implements Repository<Song> {
+//libreria Java per gestire gruppi di oggetti
 
-    private final List<Song> songs = new ArrayList<>();
-    private final Map<Genre, List<Song>> byGenre = new HashMap<>();
+    private final List<Song> songs = new ArrayList<>();// Collections - mantiene ordine inserimento
+    private final Map<Genre, List<Song>> byGenre = new HashMap<>();//Collections - ricerca rapida per genere
 
     @Override
     public void add(Song song) {

@@ -1,8 +1,9 @@
 package com.songcatalog.iterator;
 
-import com.songcatalog.domain.MusicComponent;
 import java.util.Iterator;
 import java.util.List;
+
+import com.songcatalog.domain.MusicComponent;
 
 public class PlaylistIterator implements Iterator<MusicComponent> {
 
@@ -12,10 +13,15 @@ public class PlaylistIterator implements Iterator<MusicComponent> {
     public PlaylistIterator(List<MusicComponent> components) {
         this.components = components;
     }
+//Iterator pattern comportamentale - scorre collezione senza esporre struttura interna (for-each)
 
     @Override
-    public boolean hasNext() { return index < components.size(); }
+    public boolean hasNext() {
+        return index < components.size();
+    }
 
     @Override
-    public MusicComponent next() { return components.get(index++); }
+    public MusicComponent next() {
+        return components.get(index++);
+    }
 }

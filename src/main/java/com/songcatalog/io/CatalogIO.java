@@ -16,19 +16,20 @@ public class CatalogIO {
     private static final String SEP = "\\|";
 
     public void save(SongRepository repo, String filePath) {
+        //Java I/O classi Java per scrivere file con try-with-resources
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             for (Song song : repo.findAll()) {
                 writer.write(song.toString());
                 writer.newLine();
             }
         } catch (IOException e) {
-            // Exception Shielding: wraps low-level IOException in domain exception
+            // Exception Shielding pattern Sicurezza converte IOException nasconde stack trace all'utente
             throw new CatalogException("Errore salvataggio: " + e.getMessage(), e);
         }
     }
 
     public void load(SongRepository repo, String filePath) {
-        repo.clear(); // Clear existing data before loading new data
+        repo.clear(); //Java I/O classi Java per leggere file try-with-resources
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = reader.readLine()) != null) {
@@ -43,7 +44,6 @@ public class CatalogIO {
                 }
             }
         } catch (IOException e) {
-            // Exception Shielding: wraps low-level IOException in domain exception
             throw new CatalogException("Errore caricamento: " + e.getMessage(), e);
         }
     }

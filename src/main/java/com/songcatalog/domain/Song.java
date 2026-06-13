@@ -1,6 +1,8 @@
 package com.songcatalog.domain;
 
 public class Song implements MusicComponent {
+//pattern composite strutturale interfaccia in comune a Playlist.java con MusicComponent.java
+//Incapsulamento - tutti gli attributi sono private e final nessuno può modificarli dopo la creazione - si crea tramite Builder
 
     private final String title;
     private final String artist;
@@ -21,6 +23,7 @@ public class Song implements MusicComponent {
         return title;
     }
 
+    //riscrive metodo in interfaccia, stesso metodo comportamento diverso (Polimorfismo)
     @Override
     public void display(String indent) {
         System.out.println(indent + title + " - " + artist + " [" + genre + ", " + year + "]");
@@ -47,9 +50,9 @@ public class Song implements MusicComponent {
         return title + "|" + artist + "|" + genre + "|" + year + "|" + durationSeconds;
     }
 
-    // ----------------------------------------------------------------
-    // Builder pattern
-    // ----------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------------------------
+    // Builder pattern - creazionale 5 costruttori multipli ( telescoping constructor) - costruzione fluente passo per passo
+    // -----------------------------------------------------------------------------------------------------------------------
     public static class Builder {
 
         private final String title;

@@ -14,7 +14,7 @@ class SongFactoryTest {
     private final DefaultSongFactory factory = new DefaultSongFactory();
 
     @Test
-    void createValidSong() {
+    void createValidSong() {//verifica creazione valida
         Song song = factory.create("Yesterday", "Beatles", Genre.POP, 1965, 125);
         assertEquals("Yesterday", song.getName());
         assertEquals("Beatles", song.getArtist());
@@ -22,7 +22,7 @@ class SongFactoryTest {
     }
 
     @Test
-    void emptyTitleThrows() {
+    void emptyTitleThrows() {//verifica input vuoti
         assertThrows(InvalidSongException.class, () -> factory.create("", "Beatles"));
     }
 
